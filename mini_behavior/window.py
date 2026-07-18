@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from gym_minigrid.window import *
+from minigrid.utils.window import *
 import matplotlib.gridspec as gridspec
 
 
@@ -77,6 +77,7 @@ class Window(Window):
         self.ax.set_xlabel(text, labelpad=10)
 
     def set_inventory(self, env):
+        env = env.unwrapped
         """
         Set/update the inventory of objects
         """

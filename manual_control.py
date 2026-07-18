@@ -14,7 +14,7 @@ show_furniture = False
 
 def redraw(img):
     if not args.agent_view:
-        env.set_render_mode('rgb_array')
+        env.unwrapped.set_render_mode('rgb_array')
         img = env.render()
 
     window.no_closeup()
@@ -241,10 +241,10 @@ parser.add_argument(
 args = parser.parse_args()
 
 env = gym.make(args.env)
-env.teleop_mode()
+env.unwrapped.teleop_mode()
 if args.save:
     # We do not support save for cartesian action space
-    assert env.mode == "primitive"
+    assert env.unwrapped.mode == "primitive"
 
 all_steps = {}
 
@@ -253,9 +253,9 @@ if args.agent_view:
     env = ImgObsWrapper(env)
 
 window = Window('mini_behavior - ' + args.env)
-if env.mode == "cartesian":
+if env.unwrapped.mode == "cartesian":
     window.reg_key_handler(key_handler_cartesian)
-elif env.mode == "primitive":
+elif env.unwrapped.mode == "primitive":
     window.reg_key_handler(key_handler_primitive)
 
 if args.load is None:
